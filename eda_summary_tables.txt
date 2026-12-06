@@ -1,0 +1,169 @@
+
+=== Basic statistics (count, mean, median) ===
+              count     mean  median     std    min      max  skew
+Quantity     1200.0     2.95    3.00    1.41   1.00     5.00  0.03
+UnitPrice    1200.0   356.41  364.21  197.18  11.39   699.93 -0.03
+ItemsInCart  1200.0     5.48    5.00    2.28   1.00    10.00  0.00
+TotalPrice   1200.0  1053.97  823.62  819.86  11.39  3456.40  0.89
+
+=== Five-number summary of TotalPrice ===
+count    1200.00
+mean     1053.97
+std       819.86
+min        11.39
+25%       410.52
+50%       823.62
+75%      1578.48
+max      3456.40
+Name: TotalPrice, dtype: float64
+
+=== Count by Product ===
+         orders   pct
+Product              
+Printer     181  15.1
+Tablet      179  14.9
+Chair       178  14.8
+Laptop      173  14.4
+Desk        170  14.2
+Monitor     163  13.6
+Phone       156  13.0
+
+=== Count by OrderStatus ===
+             orders   pct
+OrderStatus              
+Cancelled       250  20.8
+Returned        247  20.6
+Pending         237  19.8
+Shipped         235  19.6
+Delivered       231  19.2
+
+=== Count by PaymentMethod ===
+               orders   pct
+PaymentMethod              
+Online            258  21.5
+Cash              246  20.5
+Credit Card       234  19.5
+Debit Card        232  19.3
+Gift Card         230  19.2
+
+=== Count by ReferralSource ===
+                orders   pct
+ReferralSource              
+Instagram          259  21.6
+Email              250  20.8
+Google             241  20.1
+Facebook           228  19.0
+Referral           222  18.5
+
+=== Count by CouponCode ===
+            orders   pct
+CouponCode              
+FREESHIP       313  26.1
+NO_COUPON      309  25.8
+WINTER15       292  24.3
+SAVE10         286  23.8
+
+=== Revenue by Product ===
+         orders    revenue  avg_order  median_order  units
+Product                                                   
+Chair       178  195620.11    1098.99        928.58    562
+Printer     181  195612.61    1080.73        857.40    542
+Laptop      173  192126.56    1110.56        915.64    535
+Tablet      179  186568.95    1042.28        786.66    497
+Monitor     163  175651.41    1077.62        853.40    480
+Desk        170  167459.93     985.06        784.39    508
+Phone       156  151722.39     972.58        691.71    411
+
+=== Revenue by OrderStatus ===
+             orders    revenue  pct_of_revenue
+OrderStatus                                   
+Cancelled       250  276396.21            21.9
+Delivered       231  242600.32            19.2
+Pending         237  256328.15            20.3
+Returned        247  243277.70            19.2
+Shipped         235  246159.58            19.5
+
+=== Revenue by ReferralSource ===
+                count        sum     mean
+ReferralSource                           
+Instagram         259  275285.45  1062.88
+Email             250  261808.55  1047.23
+Google            241  250441.48  1039.18
+Facebook          228  250410.90  1098.29
+Referral          222  226815.58  1021.69
+
+=== Revenue by CouponCode ===
+            count        sum     mean
+CouponCode                           
+FREESHIP      313  335036.99  1070.41
+NO_COUPON     309  322401.41  1043.37
+SAVE10        286  304840.02  1065.87
+WINTER15      292  302483.54  1035.90
+
+=== Yearly trend (2025 = Jan-Jun only) ===
+      count        sum     mean
+Date                           
+2023    510  552643.24  1083.61
+2024    459  480235.87  1046.27
+2025    231  231882.85  1003.82
+
+=== Average orders per calendar month (seasonality) ===
+Month
+1     35.3
+2     35.3
+3     42.7
+4     37.7
+5     40.0
+6     49.0
+7     43.5
+8     39.5
+9     36.5
+10    39.0
+11    38.0
+12    43.5
+dtype: float64
+
+=== June orders by year ===
+Date
+2023    45
+2024    53
+2025    49
+Name: OrderID, dtype: int64
+
+=== Revenue by month, 2023-2024 combined ===
+Month
+1      95214.0
+2      77027.0
+3      84640.0
+4      77365.0
+5      91746.0
+6     117569.0
+7      85785.0
+8      86343.0
+9      69322.0
+10     89835.0
+11     75493.0
+12     82540.0
+Name: TotalPrice, dtype: float64
+
+=== Outliers ===
+        column  IQR_lower  IQR_upper  IQR_outliers  Zscore>3_outliers
+0     Quantity      -1.00       7.00             0                  0
+1    UnitPrice    -317.20    1024.83             0                  0
+2  ItemsInCart      -0.50      11.50             0                  0
+3   TotalPrice   -1341.41    3330.41             8                  0
+
+=== Top 5 largest orders ===
+        OrderID  Product  Quantity  UnitPrice  TotalPrice OrderStatus
+789   ORD200789   Tablet         5     691.28     3456.40   Delivered
+1122  ORD201122  Monitor         5     678.19     3390.95    Returned
+632   ORD200632   Laptop         5     678.16     3390.80   Delivered
+469   ORD200469    Chair         5     676.98     3384.90   Cancelled
+328   ORD200328   Tablet         5     674.04     3370.20   Cancelled
+
+=== Correlation matrix (Pearson) ===
+             Quantity  UnitPrice  ItemsInCart  TotalPrice
+Quantity         1.00       0.01         0.65        0.62
+UnitPrice        0.01       1.00         0.00        0.72
+ItemsInCart      0.65       0.00         1.00        0.39
+TotalPrice       0.62       0.72         0.39        1.00

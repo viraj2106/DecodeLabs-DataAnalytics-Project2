@@ -4,10 +4,12 @@ Input : cleaned_dataset.csv (output of Project 1)
 Run   : python eda.py   (needs pandas, matplotlib, seaborn)
 Output: charts/*.png, eda_summary_tables.txt
 """
+import os
 import pandas as pd, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt, seaborn as sns
 
+os.makedirs("charts", exist_ok=True)  # create charts folder if missing
 sns.set_theme(style="whitegrid")
 df = pd.read_csv("cleaned_dataset.csv", parse_dates=["Date"])
 out = open("eda_summary_tables.txt", "w")
